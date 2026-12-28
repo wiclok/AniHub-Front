@@ -22,6 +22,7 @@ La planificación documental fundacional está en curso. No se ha comenzado la i
 | Hosting | Aprobado | Vercel para Next.js, Render para NestJS y Supabase para Auth/Postgres; entornos local, preview y producción. |
 | Modelo conceptual de datos | Aprobado | Identidad multiusuario, IDs internos, votos vigentes editables y seguimiento agregado con progreso adaptativo: manual si el total es desconocido y acotado al confirmarse. |
 | Metodología e instrucciones del agente | Aprobadas | Flujo acotado, pruebas, Git y límites de autonomía documentados. |
+| Estrategia de pruebas | Aprobada | Vitest/Testing Library y Playwright en frontend; Jest en NestJS; base aislada para datos; Turborepo para ejecución selectiva. E2E críticos: auth, catálogo, voto, seguimiento, perfil y logout. |
 | Validación de proveedor externo | En curso | Se aprobó lectura autorizada sin persistencia. AniList y MAL oficial son finalistas. Falta validar términos, atribución, cobertura de episodios e identificadores cruzados. |
 | Cierre de documentación fundacional | En curso | Completar y revisar este roadmap y el README; después confirmar consistencia entre los documentos. |
 | Implementación | No iniciada | Empezará solo cuando se acuerden alcance inicial y decisiones necesarias para la primera entrega. |

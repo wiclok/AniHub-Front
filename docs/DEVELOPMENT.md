@@ -27,7 +27,12 @@
 - Añadir o actualizar pruebas para el comportamiento nuevo o corregido.
 - Ejecutar la validación más pequeña que cubra el cambio y escalar a comprobaciones más amplias cuando el resultado lo requiera.
 - No afirmar que una validación pasó si no se ejecutó; informar con claridad las pruebas omitidas o fallidas.
-- La selección concreta de herramientas y comandos dependerá del stack aprobado para cada aplicación.
+- Frontend: Vitest y Testing Library para componentes y lógica; Playwright para los flujos críticos E2E.
+- Backend NestJS: Jest para pruebas unitarias y de integración.
+- Base de datos: probar migraciones y reglas relevantes con una base aislada antes de cambiar el esquema compartido.
+- Monorepo: Turborepo ejecutará y cacheará las validaciones por proyecto y dependencias.
+
+Los flujos E2E mínimos del MVP serán: registro/verificación/login, búsqueda y apertura de una obra, voto y edición de voto, actualización de seguimiento, edición de perfil y cierre de sesión.
 
 ## Control de decisiones y acciones
 
