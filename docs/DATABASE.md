@@ -13,10 +13,13 @@ La base propia utilizará PostgreSQL administrado por Supabase. Este documento d
 - Cada anime podrá tener episodios propios vinculados a él. Cada episodio tendrá una referencia inequívoca para sus votos.
 - Una persona tendrá como máximo un voto vigente por anime y un voto vigente por episodio. El voto podrá editarse; el agregado se calculará a partir de los votos vigentes.
 - El seguimiento tendrá un registro por usuario y anime, con progreso agregado. No se registrará individualmente cada episodio visto en esta etapa.
+- El registro de seguimiento incluirá estado, número de episodios vistos, veces vistas, fechas de inicio y finalización, notas privadas y una visibilidad privada/pública.
+- El número de episodios vistos no podrá superar el total confirmado del anime.
 
 ## Entidades y relaciones conceptuales
 
 - **User:** identidad propietaria de votos y seguimiento. No determina el mecanismo de autenticación.
+- **UserProfile:** perfil propio asociado a la identidad de usuario, con nombre visible, avatar, nombre de usuario, idioma, zona horaria y fecha de nacimiento.
 - **Anime:** obra del catálogo con identidad interna estable.
 - **Episode:** episodio perteneciente a un anime.
 - **ExternalAnimeReference:** asociación de un anime de AniHub con el identificador de un proveedor.
@@ -28,6 +31,7 @@ La base propia utilizará PostgreSQL administrado por Supabase. Este documento d
 Relaciones principales:
 
 ```text
+User 1 ── 1 UserProfile
 Anime 1 ── N Episode
 Anime 1 ── N ExternalAnimeReference
 Episode 1 ── N ExternalEpisodeReference
@@ -36,7 +40,7 @@ User 1 ── N EpisodeVote     N ── 1 Episode
 User 1 ── N AnimeTracking   N ── 1 Anime
 ```
 
-La combinación de usuario y anime será única en `AnimeVote` y `AnimeTracking`; la combinación de usuario y episodio será única en `EpisodeVote`. La combinación de proveedor e ID externo identificará una referencia externa.
+La combinación de usuario y anime será única en `AnimeVote` y `AnimeTracking`; la combinación de usuario y episodio será única en `EpisodeVote`. El nombre de usuario será único cuando se habilite el perfil. La combinación de proveedor e ID externo identificará una referencia externa.
 
 ## Datos externos
 

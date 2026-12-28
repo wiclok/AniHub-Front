@@ -6,14 +6,16 @@ Este documento registra las decisiones aprobadas y distingue de ellas las propue
 
 ## Decisiones aprobadas
 
-- AniHub se organizará como un monorepo con aplicaciones de frontend y backend separadas. Los nombres y rutas concretas de esas aplicaciones siguen pendientes.
+- AniHub se organizará como un monorepo con aplicaciones separadas en `apps/web` y `apps/api`, más recursos compartidos en `packages/shared`.
 - El backend comenzará como un monolito modular con NestJS, no como un conjunto de microservicios.
 - PostgreSQL será la base de datos propia y Supabase es la opción elegida para administrarla.
 - El frontend se comunicará con la API propia de AniHub. El backend centralizará las reglas de la aplicación, el acceso a la base de datos y la integración con el proveedor de catálogo.
 - El frontend será una aplicación Next.js con React, mantenida como una aplicación separada dentro del monorepo.
+- El monorepo se organizará conceptualmente en `apps/web`, `apps/api` y `packages/shared`. Las carpetas físicas y la herramienta de workspace se crearán solo en una etapa de implementación aprobada.
 - AniList es la candidata preferida para la fuente externa, pero aún no está seleccionada. La API oficial de MyAnimeList (MAL) queda como alternativa.
 - Una prueba representativa sin persistencia confirmó que AniList puede proporcionar los campos mínimos aprobados para una obra. La respuesta observada fue HTTP 200 y se obtuvo una cabecera de 30 solicitudes por minuto con 29 restantes. Esta prueba no confirma cobertura de todos los títulos ni permisos de uso.
-- Supabase Auth será la dirección inicial para cuentas de usuario. Los métodos de login exactos y el flujo de perfil siguen pendientes.
+- Supabase Auth será la dirección inicial para cuentas de usuario. El vínculo físico con el perfil interno sigue pendiente.
+- El MVP ofrecerá registro y acceso por email/contraseña, Google y GitHub. El perfil interno conservará nombre visible, avatar, nombre de usuario, idioma, zona horaria y fecha de nacimiento.
 - Prisma será la estrategia inicial de acceso a datos en el backend NestJS. El esquema y las migraciones no se crearán hasta aprobar una etapa de implementación concreta.
 - Como política inicial, AniHub no persistirá metadatos externos ni imágenes obtenidas de proveedores. Las consultas podrán realizarse en tiempo real o mediante caché temporal solo si los permisos y límites lo permiten.
 - La dirección inicial de despliegue será Vercel para Next.js, un PaaS como Render o Railway para NestJS y Supabase para Auth/Postgres. El proveedor PaaS exacto sigue pendiente.
@@ -47,12 +49,12 @@ Las puntuaciones que publique un proveedor no se considerarán automáticamente 
 ## Decisiones pendientes
 
 - Definir la organización interna del frontend Next.js y sus límites de renderizado.
-- Definir qué métodos de inicio de sesión habilitará el MVP y cómo se administrarán las sesiones.
-- Definir el perfil interno de usuario y su relación con la identidad de Supabase Auth.
+- Definir la recuperación y verificación de cuentas por email, así como la vinculación y baja de proveedores OAuth.
+- Definir las reglas de privacidad y eliminación de la fecha de nacimiento y los demás datos del perfil.
+- Definir cómo se sincronizará y validará el progreso con el total de episodios conocido.
 - Decidir si Supabase se utilizará solo para PostgreSQL o también para autenticación u otros servicios.
 - Definir cómo y cuándo consultar o actualizar datos externos, sujeto a los permisos y límites del proveedor elegido.
 - Validar las condiciones de reutilización de datos e imágenes y la cobertura de episodios antes de seleccionar una fuente para almacenamiento o sincronización.
 - Elegir entre Render y Railway, y definir regiones, variables de entorno, dominios y despliegue por entorno.
-- Acordar las rutas concretas del frontend y backend dentro del monorepo.
 
 Las decisiones sobre entidades, relaciones, restricciones y detalles de persistencia corresponden a [DATABASE.md](./DATABASE.md).
