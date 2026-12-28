@@ -8,6 +8,9 @@ La base propia utilizará PostgreSQL administrado por Supabase. Este documento d
 
 - AniHub tendrá identidades de usuario propias para asociar votos y seguimiento.
 - Supabase Auth será la dirección inicial para autenticación; el perfil interno de AniHub y su vínculo con la identidad externa siguen pendientes.
+- El email debe estar verificado para acciones privadas. Las cuentas podrán recuperarse mediante restablecimiento por email y los proveedores OAuth deben vincularse con confirmación.
+- Solo nombre de usuario y avatar serán públicos por defecto. Nombre visible, idioma, zona horaria y fecha de nacimiento son privados por defecto; la fecha podrá mostrarse opcionalmente como fecha exacta o edad.
+- La desactivación de cuenta anonimizará datos personales y ocultará el perfil. Los datos agregados de votos podrán conservarse anonimizados; no se asignarán a una identidad después de la desactivación.
 - Anime y episodios tendrán identificadores internos, independientes de cualquier proveedor externo.
 - Los IDs externos se guardarán como referencias vinculadas a las entidades internas, no como identificadores principales de AniHub.
 - Cada anime podrá tener episodios propios vinculados a él. Cada episodio tendrá una referencia inequívoca para sus votos.
@@ -15,6 +18,9 @@ La base propia utilizará PostgreSQL administrado por Supabase. Este documento d
 - El seguimiento tendrá un registro por usuario y anime, con progreso agregado. No se registrará individualmente cada episodio visto en esta etapa.
 - El registro de seguimiento incluirá estado, número de episodios vistos, veces vistas, fechas de inicio y finalización, notas privadas y una visibilidad privada/pública.
 - El número de episodios vistos no podrá superar el total confirmado del anime.
+- Si el total no está confirmado, el progreso podrá mantenerse manualmente sin límite superior.
+- Si una sincronización posterior confirma o corrige el total, el progreso se acotará al nuevo total y el ajuste deberá quedar visible.
+- Al iniciar una repetición, el progreso volverá a cero y el contador de rewatch aumentará en uno.
 
 ## Entidades y relaciones conceptuales
 
@@ -77,6 +83,5 @@ Estos campos son requisitos de la ficha del MVP. Su procedencia, persistencia y 
 - Campos descriptivos del catálogo y episodios.
 - Formato de los IDs internos y representación concreta de los IDs externos.
 - Reglas de numeración e identificación de especiales, recaps y episodios sin número convencional.
-- Reglas de baja, privacidad, retención y eliminación de datos de usuario.
 - Restricciones adicionales de unicidad, índices y comportamiento al eliminar entidades.
 - Política de persistencia, sincronización y caché de datos externos, condicionada a los permisos del proveedor.

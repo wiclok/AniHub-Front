@@ -17,11 +17,15 @@ Este documento registra las decisiones aprobadas y distingue de ellas las propue
 - `apps/api` se organizará como un monolito NestJS modular con módulos para perfil/autenticación, catálogo, adaptador de proveedor externo, votos de obra, seguimiento y soporte técnico. Episodes existirá como dominio futuro sin habilitar votos ni endpoints en el MVP.
 - La comunicación propia entre Next.js y NestJS será REST + JSON. GraphQL, si se usa en AniList, se mantendrá únicamente dentro del adaptador externo y no será el contrato público del frontend.
 - AniList es la candidata preferida para la fuente externa, pero aún no está seleccionada. La API oficial de MyAnimeList (MAL) queda como alternativa.
+- AniList y la API oficial de MAL se mantienen como finalistas sujetas a validación. Ninguna se seleccionará definitivamente hasta confirmar términos, atribución, cobertura de episodios e integridad de identificadores.
 - Una prueba representativa sin persistencia confirmó que AniList puede proporcionar los campos mínimos aprobados para una obra. La respuesta observada fue HTTP 200 y se obtuvo una cabecera de 30 solicitudes por minuto con 29 restantes. Esta prueba no confirma cobertura de todos los títulos ni permisos de uso.
 - Supabase Auth será la dirección inicial para cuentas de usuario. El vínculo físico con el perfil interno sigue pendiente.
 - El MVP ofrecerá registro y acceso por email/contraseña, Google y GitHub. El perfil interno conservará nombre visible, avatar, nombre de usuario, idioma, zona horaria y fecha de nacimiento.
+- El email deberá verificarse antes de usar acciones privadas. La recuperación de cuenta usará restablecimiento por email; Google/GitHub se vincularán solo tras confirmación cuando coincida el email.
+- El perfil público del MVP mostrará solo nombre de usuario y avatar. El nombre visible, idioma, zona horaria y fecha de nacimiento serán privados por defecto; la fecha podrá mostrarse opcionalmente como fecha exacta o edad.
 - Prisma será la estrategia inicial de acceso a datos en el backend NestJS. El esquema y las migraciones no se crearán hasta aprobar una etapa de implementación concreta.
 - Como política inicial, AniHub no persistirá metadatos externos ni imágenes obtenidas de proveedores. Las consultas podrán realizarse en tiempo real o mediante caché temporal solo si los permisos y límites lo permiten.
+- La postura aprobada es lectura autorizada sin persistencia externa. La fuente no se seleccionará definitivamente hasta confirmar términos aplicables, atribución y uso permitido de datos e imágenes.
 - La dirección inicial de despliegue será Vercel para Next.js, un PaaS como Render o Railway para NestJS y Supabase para Auth/Postgres. El proveedor PaaS exacto sigue pendiente.
 
 ## Componentes y comunicación
@@ -53,9 +57,6 @@ Las puntuaciones que publique un proveedor no se considerarán automáticamente 
 ## Decisiones pendientes
 
 - `apps/web` se organizará por funcionalidades, con módulos separados para catálogo, ficha de obra, votos, seguimiento y autenticación. Las rutas concretas y los límites de componentes siguen pendientes.
-- Definir la recuperación y verificación de cuentas por email, así como la vinculación y baja de proveedores OAuth.
-- Definir las reglas de privacidad y eliminación de la fecha de nacimiento y los demás datos del perfil.
-- Definir cómo se sincronizará y validará el progreso con el total de episodios conocido.
 - Decidir si Supabase se utilizará solo para PostgreSQL o también para autenticación u otros servicios.
 - Definir cómo y cuándo consultar o actualizar datos externos, sujeto a los permisos y límites del proveedor elegido.
 - Validar las condiciones de reutilización de datos e imágenes y la cobertura de episodios antes de seleccionar una fuente para almacenamiento o sincronización.

@@ -15,14 +15,14 @@ La planificación documental fundacional está en curso. No se ha comenzado la i
 | Ficha mínima de obra | Aprobada | Títulos, portada, sinopsis, formato, estado, fechas, episodios, géneros, estudios, temporada, origen, clasificación y enlace multimedia opcional. |
 | Arquitectura inicial | Aprobada como base | Monorepo, NestJS modular y PostgreSQL administrado por Supabase; quedan pendientes detalles internos y despliegue exacto. |
 | Frontend | Aprobado como base | Next.js + React, feature-first, con SSG/SSR público y cliente autenticado para datos privados. |
-| Autenticación | Aprobada como base | Supabase Auth con email/contraseña, Google y GitHub; perfil con nombre, usuario, avatar, idioma, zona horaria y fecha de nacimiento. Recuperación, privacidad y vínculo físico siguen pendientes. |
+| Autenticación | Aprobada | Supabase Auth con email/contraseña, Google y GitHub; verificación obligatoria para acciones privadas, recuperación por email y vinculación OAuth confirmada. Perfil público mínimo: usuario y avatar. |
 | Acceso a datos | Aprobado como base | Prisma se utilizará con NestJS y PostgreSQL/Supabase; el esquema físico sigue pendiente. |
 | API backend | Aprobada como base | NestJS modular con perfiles, catálogo, adaptador externo, votos de obra, seguimiento y soporte; REST + JSON como contrato propio y episodios como dominio futuro. |
 | Política de datos externos | Aprobada | No persistir metadatos externos ni imágenes; consultar en tiempo real o usar caché temporal solo si los permisos lo permiten. |
 | Hosting | Aprobado como dirección | Vercel para Next.js, PaaS como Render/Railway para NestJS y Supabase para Auth/Postgres; proveedor exacto pendiente. |
-| Modelo conceptual de datos | Aprobado | Identidad multiusuario, IDs internos, votos vigentes editables y seguimiento agregado con progreso acotado; reglas de campos y esquema físico pendientes. |
+| Modelo conceptual de datos | Aprobado | Identidad multiusuario, IDs internos, votos vigentes editables y seguimiento agregado con progreso adaptativo: manual si el total es desconocido y acotado al confirmarse. |
 | Metodología e instrucciones del agente | Aprobadas | Flujo acotado, pruebas, Git y límites de autonomía documentados. |
-| Validación de proveedor externo | En curso | AniList completó una prueba representativa sin persistencia de los campos mínimos. MAL oficial sigue como alternativa. Faltan validar condiciones de reutilización, cobertura de episodios y política permitida de almacenamiento/actualización. |
+| Validación de proveedor externo | En curso | Se aprobó lectura autorizada sin persistencia. AniList y MAL oficial son finalistas. Falta validar términos, atribución, cobertura de episodios e identificadores cruzados. |
 | Cierre de documentación fundacional | En curso | Completar y revisar este roadmap y el README; después confirmar consistencia entre los documentos. |
 | Implementación | No iniciada | Empezará solo cuando se acuerden alcance inicial y decisiones necesarias para la primera entrega. |
 
