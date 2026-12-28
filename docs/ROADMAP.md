@@ -19,7 +19,7 @@ La planificación documental fundacional está en curso. No se ha comenzado la i
 | Acceso a datos | Aprobado como base | Prisma se utilizará con NestJS y PostgreSQL/Supabase; el esquema físico sigue pendiente. |
 | API backend | Aprobada como base | NestJS modular con perfiles, catálogo, adaptador externo, votos de obra, seguimiento y soporte; REST + JSON como contrato propio y episodios como dominio futuro. |
 | Política de datos externos | Aprobada | No persistir metadatos externos ni imágenes; consultar en tiempo real o usar caché temporal solo si los permisos lo permiten. |
-| Hosting | Aprobado como dirección | Vercel para Next.js, PaaS como Render/Railway para NestJS y Supabase para Auth/Postgres; proveedor exacto pendiente. |
+| Hosting | Aprobado | Vercel para Next.js, Render para NestJS y Supabase para Auth/Postgres; entornos local, preview y producción. |
 | Modelo conceptual de datos | Aprobado | Identidad multiusuario, IDs internos, votos vigentes editables y seguimiento agregado con progreso adaptativo: manual si el total es desconocido y acotado al confirmarse. |
 | Metodología e instrucciones del agente | Aprobadas | Flujo acotado, pruebas, Git y límites de autonomía documentados. |
 | Validación de proveedor externo | En curso | Se aprobó lectura autorizada sin persistencia. AniList y MAL oficial son finalistas. Falta validar términos, atribución, cobertura de episodios e identificadores cruzados. |

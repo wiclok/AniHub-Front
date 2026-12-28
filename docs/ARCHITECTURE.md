@@ -26,7 +26,8 @@ Este documento registra las decisiones aprobadas y distingue de ellas las propue
 - Prisma será la estrategia inicial de acceso a datos en el backend NestJS. El esquema y las migraciones no se crearán hasta aprobar una etapa de implementación concreta.
 - Como política inicial, AniHub no persistirá metadatos externos ni imágenes obtenidas de proveedores. Las consultas podrán realizarse en tiempo real o mediante caché temporal solo si los permisos y límites lo permiten.
 - La postura aprobada es lectura autorizada sin persistencia externa. La fuente no se seleccionará definitivamente hasta confirmar términos aplicables, atribución y uso permitido de datos e imágenes.
-- La dirección inicial de despliegue será Vercel para Next.js, un PaaS como Render o Railway para NestJS y Supabase para Auth/Postgres. El proveedor PaaS exacto sigue pendiente.
+- Next.js se desplegará en Vercel, NestJS en Render y Auth/Postgres en Supabase. No se crearán cuentas, servicios, dominios ni secretos hasta una etapa de implementación aprobada.
+- Los entornos mínimos serán local, preview y producción. Staging queda fuera del MVP.
 
 ## Componentes y comunicación
 
@@ -60,6 +61,6 @@ Las puntuaciones que publique un proveedor no se considerarán automáticamente 
 - Decidir si Supabase se utilizará solo para PostgreSQL o también para autenticación u otros servicios.
 - Definir cómo y cuándo consultar o actualizar datos externos, sujeto a los permisos y límites del proveedor elegido.
 - Validar las condiciones de reutilización de datos e imágenes y la cobertura de episodios antes de seleccionar una fuente para almacenamiento o sincronización.
-- Elegir entre Render y Railway, y definir regiones, variables de entorno, dominios y despliegue por entorno.
+- Definir regiones, variables de entorno, dominios y configuración detallada por entorno.
 
 Las decisiones sobre entidades, relaciones, restricciones y detalles de persistencia corresponden a [DATABASE.md](./DATABASE.md).
