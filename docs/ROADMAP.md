@@ -10,6 +10,7 @@ La planificación documental fundacional está en curso. No se ha comenzado la i
 |---|---|---|
 | Organización del proyecto | Aprobada | Monorepo con frontend y backend separados. |
 | Estructura del monorepo | Aprobada | `apps/web`, `apps/api` y `packages/shared`; pnpm y Turborepo aprobados como workspace. |
+| Paquete compartido | Aprobado | Tipos API, enums, validación, utilidades de fecha/formato y constantes agnósticas de framework. |
 | Definición del producto | Aprobada | Visión y capacidades declaradas documentadas; las prioridades posteriores al MVP siguen pendientes. |
 | MVP inicial | Aprobado | Web responsiva para usuarios interesados en anime: catálogo, fichas de obra, votación de obras de 1 a 10 y seguimiento por obra. |
 | Ficha mínima de obra | Aprobada | Títulos, portada, sinopsis, formato, estado, fechas, episodios, géneros, estudios, temporada, origen, clasificación y enlace multimedia opcional. |
@@ -23,9 +24,9 @@ La planificación documental fundacional está en curso. No se ha comenzado la i
 | Modelo conceptual de datos | Aprobado | Identidad multiusuario, IDs internos, votos vigentes editables y seguimiento agregado con progreso adaptativo: manual si el total es desconocido y acotado al confirmarse. |
 | Metodología e instrucciones del agente | Aprobadas | Flujo acotado, pruebas, Git y límites de autonomía documentados. |
 | Estrategia de pruebas | Aprobada | Vitest/Testing Library y Playwright en frontend; Jest en NestJS; base aislada para datos; Turborepo para ejecución selectiva. E2E críticos: auth, catálogo, voto, seguimiento, perfil y logout. |
-| Validación de proveedor externo | En curso | Se aprobó lectura autorizada sin persistencia. AniList y MAL oficial son finalistas. Falta validar términos, atribución, cobertura de episodios e identificadores cruzados. |
+| Validación de proveedor externo | Diferida | Se aprobó lectura autorizada sin persistencia. AniList y MAL oficial son finalistas. La integración se inicia solo después de validar términos, atribución, cobertura e identificadores. |
 | Cierre de documentación fundacional | En curso | Completar y revisar este roadmap y el README; después confirmar consistencia entre los documentos. |
-| Implementación | No iniciada | Empezará solo cuando se acuerden alcance inicial y decisiones necesarias para la primera entrega. |
+| Implementación | Iniciada sin funcionalidades | El monorepo base, Next.js, NestJS y packages/shared están creados; catálogo, autenticación, base de datos e integración externa no están implementados. |
 
 ## Próximos acuerdos necesarios
 

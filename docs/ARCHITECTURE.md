@@ -14,10 +14,12 @@ Este documento registra las decisiones aprobadas y distingue de ellas las propue
 - Next.js usará una estrategia híbrida: páginas públicas de catálogo y ficha con SSG/SSR y datos privados y autenticados gestionados desde el cliente. La obtención externa seguirá sujeta a permisos y límites.
 - El monorepo se organizará conceptualmente en `apps/web`, `apps/api` y `packages/shared`. Las carpetas físicas y los archivos de workspace se crearán solo en una etapa de implementación aprobada.
 - pnpm será el gestor de paquetes y Turborepo la herramienta de ejecución y caché del monorepo. No se crearán workspaces ni archivos de configuración hasta una etapa de implementación aprobada.
+- `packages/shared` contendrá únicamente tipos de API, enums de dominio, esquemas de validación agnósticos, utilidades de fecha/formato y constantes. No dependerá de Next.js ni NestJS.
 - `apps/api` se organizará como un monolito NestJS modular con módulos para perfil/autenticación, catálogo, adaptador de proveedor externo, votos de obra, seguimiento y soporte técnico. Episodes existirá como dominio futuro sin habilitar votos ni endpoints en el MVP.
 - La comunicación propia entre Next.js y NestJS será REST + JSON. GraphQL, si se usa en AniList, se mantendrá únicamente dentro del adaptador externo y no será el contrato público del frontend.
 - AniList es la candidata preferida para la fuente externa, pero aún no está seleccionada. La API oficial de MyAnimeList (MAL) queda como alternativa.
 - AniList y la API oficial de MAL se mantienen como finalistas sujetas a validación. Ninguna se seleccionará definitivamente hasta confirmar términos, atribución, cobertura de episodios e integridad de identificadores.
+- La integración externa queda diferida hasta una etapa posterior; el primer desarrollo no dependerá de la selección ni credenciales de AniList/MAL.
 - Una prueba representativa sin persistencia confirmó que AniList puede proporcionar los campos mínimos aprobados para una obra. La respuesta observada fue HTTP 200 y se obtuvo una cabecera de 30 solicitudes por minuto con 29 restantes. Esta prueba no confirma cobertura de todos los títulos ni permisos de uso.
 - Supabase Auth será la dirección inicial para cuentas de usuario. El vínculo físico con el perfil interno sigue pendiente.
 - El MVP ofrecerá registro y acceso por email/contraseña, Google y GitHub. El perfil interno conservará nombre visible, avatar, nombre de usuario, idioma, zona horaria y fecha de nacimiento.
