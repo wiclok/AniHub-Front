@@ -9,17 +9,24 @@ La planificación documental fundacional está en curso. No se ha comenzado la i
 | Etapa | Estado | Resultado / condición |
 |---|---|---|
 | Organización del proyecto | Aprobada | Monorepo con frontend y backend separados; rutas concretas pendientes. |
-| Definición del producto | Aprobada | Visión y capacidades declaradas documentadas; alcance del MVP y prioridades de producto pendientes. |
-| Arquitectura inicial | Aprobada como base | NestJS modular y PostgreSQL administrado por Supabase; framework frontend, autenticación, ORM y hosting pendientes. |
+| Definición del producto | Aprobada | Visión y capacidades declaradas documentadas; las prioridades posteriores al MVP siguen pendientes. |
+| MVP inicial | Aprobado | Web responsiva para usuarios interesados en anime: catálogo, fichas de obra, votación de obras de 1 a 10 y seguimiento por obra. |
+| Ficha mínima de obra | Aprobada | Títulos, portada, sinopsis, formato, estado, fechas, episodios, géneros, estudios, temporada, origen, clasificación y enlace multimedia opcional. |
+| Arquitectura inicial | Aprobada como base | Monorepo, NestJS modular y PostgreSQL administrado por Supabase; quedan pendientes detalles internos y despliegue exacto. |
+| Frontend | Aprobado como base | Next.js con React para una aplicación web responsiva; renderizado y estructura interna pendientes. |
+| Autenticación | Aprobada como base | Supabase Auth será la dirección inicial; métodos de login y vínculo con el perfil interno siguen pendientes. |
+| Acceso a datos | Aprobado como base | Prisma se utilizará con NestJS y PostgreSQL/Supabase; el esquema físico sigue pendiente. |
+| Política de datos externos | Aprobada | No persistir metadatos externos ni imágenes; consultar en tiempo real o usar caché temporal solo si los permisos lo permiten. |
+| Hosting | Aprobado como dirección | Vercel para Next.js, PaaS como Render/Railway para NestJS y Supabase para Auth/Postgres; proveedor exacto pendiente. |
 | Modelo conceptual de datos | Aprobado | Identidad multiusuario, IDs internos, votos vigentes editables y seguimiento agregado; reglas de campos y esquema físico pendientes. |
 | Metodología e instrucciones del agente | Aprobadas | Flujo acotado, pruebas, Git y límites de autonomía documentados. |
-| Validación de proveedor externo | Pendiente | AniList es la candidata preferida y MAL oficial la alternativa. Faltan validar condiciones de reutilización, cobertura de episodios y política permitida de almacenamiento/actualización. |
+| Validación de proveedor externo | En curso | AniList completó una prueba representativa sin persistencia de los campos mínimos. MAL oficial sigue como alternativa. Faltan validar condiciones de reutilización, cobertura de episodios y política permitida de almacenamiento/actualización. |
 | Cierre de documentación fundacional | En curso | Completar y revisar este roadmap y el README; después confirmar consistencia entre los documentos. |
 | Implementación | No iniciada | Empezará solo cuando se acuerden alcance inicial y decisiones necesarias para la primera entrega. |
 
 ## Próximos acuerdos necesarios
 
-1. Acordar un MVP y priorizar las capacidades descritas en [PRODUCT.md](./PRODUCT.md).
+1. Priorizar las capacidades posteriores al MVP descritas en [PRODUCT.md](./PRODUCT.md).
 2. Resolver los permisos y la cobertura requeridos para seleccionar la fuente externa, especialmente los datos de episodio.
 3. Decidir qué metadatos externos puede conservar o mostrar AniHub y cómo actualizarlos, si las condiciones lo permiten.
 4. Completar las decisiones técnicas pendientes en [ARCHITECTURE.md](./ARCHITECTURE.md).

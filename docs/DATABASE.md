@@ -6,7 +6,8 @@ La base propia utilizará PostgreSQL administrado por Supabase. Este documento d
 
 ## Decisiones aprobadas
 
-- AniHub tendrá identidades de usuario propias para asociar votos y seguimiento. La forma de autenticación y el proveedor de cuentas siguen pendientes.
+- AniHub tendrá identidades de usuario propias para asociar votos y seguimiento.
+- Supabase Auth será la dirección inicial para autenticación; el perfil interno de AniHub y su vínculo con la identidad externa siguen pendientes.
 - Anime y episodios tendrán identificadores internos, independientes de cualquier proveedor externo.
 - Los IDs externos se guardarán como referencias vinculadas a las entidades internas, no como identificadores principales de AniHub.
 - Cada anime podrá tener episodios propios vinculados a él. Cada episodio tendrá una referencia inequívoca para sus votos.
@@ -41,13 +42,34 @@ La combinación de usuario y anime será única en `AnimeVote` y `AnimeTracking`
 
 Las referencias externas permiten relacionar el catálogo de AniHub con una o más fuentes sin hacer que sus IDs sean la identidad interna. No se ha aprobado almacenar copias de descripciones, imágenes, puntuaciones u otros metadatos externos. Esa decisión depende de validar permisos, cobertura y política de actualización del proveedor elegido.
 
+La política inicial aprobada es no persistir datos externos ni imágenes. Solo se admitirán consultas en tiempo real o caché temporal si los términos del proveedor y los límites técnicos lo permiten. La base propia se reserva para las entidades de AniHub y datos de usuario.
+
 Las puntuaciones externas no son votos de AniHub. Los votos de AniHub se asocian a `Anime` o `Episode` internos. La disponibilidad y procedencia de episodios concretos siguen sujetas a la revisión de las APIs candidatas.
+
+## Metadatos aprobados para el MVP
+
+- Título principal y títulos alternativos.
+- Portada.
+- Sinopsis.
+- Formato.
+- Estado de emisión.
+- Fechas de inicio y fin.
+- Cantidad de episodios.
+- Géneros.
+- Estudios.
+- Temporada y año.
+- Origen de adaptación.
+- Clasificación de contenido.
+- Enlace multimedia opcional.
+
+Estos campos son requisitos de la ficha del MVP. Su procedencia, persistencia y actualización siguen pendientes hasta validar permisos y cobertura de la fuente externa.
 
 ## Reglas aún por definir
 
-- Escala, validación y representación del valor de un voto.
+- Validación concreta y representación del voto de obra en escala de 1 a 10.
+- Definir si el voto por episodio se incorporará después y qué escala conservará.
 - Fórmula, redondeo y presentación de los agregados.
-- Estados y campos exactos de `AnimeTracking`.
+- Campos exactos y tipo de progreso dentro de `AnimeTracking`. Los estados aprobados son: planeando, viendo, completado, pausa y abandonado.
 - Campos descriptivos del catálogo y episodios.
 - Formato de los IDs internos y representación concreta de los IDs externos.
 - Reglas de numeración e identificación de especiales, recaps y episodios sin número convencional.

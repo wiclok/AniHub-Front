@@ -6,7 +6,7 @@ AniHub es un proyecto personal en planificación: una plataforma dedicada al ani
 
 AniHub se organizará como un monorepo con aplicaciones de frontend y backend separadas. La documentación compartida del proyecto vive en `docs/`; las instrucciones permanentes para el agente de VS Code están en `.github/`.
 
-Las rutas de las aplicaciones y el stack del frontend todavía no están definidos. No hay funcionalidades implementadas ni comandos de instalación o ejecución aprobados.
+El frontend se basará en Next.js con React dentro del monorepo. El backend usará NestJS modular, Prisma y PostgreSQL/Supabase según las decisiones documentadas. Quedan pendientes detalles de estructura, autenticación y despliegue. No hay funcionalidades implementadas ni comandos de instalación o ejecución aprobados.
 
 ## Documentación
 
