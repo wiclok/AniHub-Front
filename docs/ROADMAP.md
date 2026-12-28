@@ -9,14 +9,15 @@ La planificación documental fundacional está en curso. No se ha comenzado la i
 | Etapa | Estado | Resultado / condición |
 |---|---|---|
 | Organización del proyecto | Aprobada | Monorepo con frontend y backend separados. |
-| Estructura del monorepo | Aprobada | `apps/web`, `apps/api` y `packages/shared`; herramienta de workspace pendiente. |
+| Estructura del monorepo | Aprobada | `apps/web`, `apps/api` y `packages/shared`; pnpm y Turborepo aprobados como workspace. |
 | Definición del producto | Aprobada | Visión y capacidades declaradas documentadas; las prioridades posteriores al MVP siguen pendientes. |
 | MVP inicial | Aprobado | Web responsiva para usuarios interesados en anime: catálogo, fichas de obra, votación de obras de 1 a 10 y seguimiento por obra. |
 | Ficha mínima de obra | Aprobada | Títulos, portada, sinopsis, formato, estado, fechas, episodios, géneros, estudios, temporada, origen, clasificación y enlace multimedia opcional. |
 | Arquitectura inicial | Aprobada como base | Monorepo, NestJS modular y PostgreSQL administrado por Supabase; quedan pendientes detalles internos y despliegue exacto. |
-| Frontend | Aprobado como base | Next.js con React para una aplicación web responsiva; renderizado y estructura interna pendientes. |
+| Frontend | Aprobado como base | Next.js + React, feature-first, con SSG/SSR público y cliente autenticado para datos privados. |
 | Autenticación | Aprobada como base | Supabase Auth con email/contraseña, Google y GitHub; perfil con nombre, usuario, avatar, idioma, zona horaria y fecha de nacimiento. Recuperación, privacidad y vínculo físico siguen pendientes. |
 | Acceso a datos | Aprobado como base | Prisma se utilizará con NestJS y PostgreSQL/Supabase; el esquema físico sigue pendiente. |
+| API backend | Aprobada como base | NestJS modular con perfiles, catálogo, adaptador externo, votos de obra, seguimiento y soporte; REST + JSON como contrato propio y episodios como dominio futuro. |
 | Política de datos externos | Aprobada | No persistir metadatos externos ni imágenes; consultar en tiempo real o usar caché temporal solo si los permisos lo permiten. |
 | Hosting | Aprobado como dirección | Vercel para Next.js, PaaS como Render/Railway para NestJS y Supabase para Auth/Postgres; proveedor exacto pendiente. |
 | Modelo conceptual de datos | Aprobado | Identidad multiusuario, IDs internos, votos vigentes editables y seguimiento agregado con progreso acotado; reglas de campos y esquema físico pendientes. |

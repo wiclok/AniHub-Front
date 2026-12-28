@@ -11,7 +11,11 @@ Este documento registra las decisiones aprobadas y distingue de ellas las propue
 - PostgreSQL será la base de datos propia y Supabase es la opción elegida para administrarla.
 - El frontend se comunicará con la API propia de AniHub. El backend centralizará las reglas de la aplicación, el acceso a la base de datos y la integración con el proveedor de catálogo.
 - El frontend será una aplicación Next.js con React, mantenida como una aplicación separada dentro del monorepo.
-- El monorepo se organizará conceptualmente en `apps/web`, `apps/api` y `packages/shared`. Las carpetas físicas y la herramienta de workspace se crearán solo en una etapa de implementación aprobada.
+- Next.js usará una estrategia híbrida: páginas públicas de catálogo y ficha con SSG/SSR y datos privados y autenticados gestionados desde el cliente. La obtención externa seguirá sujeta a permisos y límites.
+- El monorepo se organizará conceptualmente en `apps/web`, `apps/api` y `packages/shared`. Las carpetas físicas y los archivos de workspace se crearán solo en una etapa de implementación aprobada.
+- pnpm será el gestor de paquetes y Turborepo la herramienta de ejecución y caché del monorepo. No se crearán workspaces ni archivos de configuración hasta una etapa de implementación aprobada.
+- `apps/api` se organizará como un monolito NestJS modular con módulos para perfil/autenticación, catálogo, adaptador de proveedor externo, votos de obra, seguimiento y soporte técnico. Episodes existirá como dominio futuro sin habilitar votos ni endpoints en el MVP.
+- La comunicación propia entre Next.js y NestJS será REST + JSON. GraphQL, si se usa en AniList, se mantendrá únicamente dentro del adaptador externo y no será el contrato público del frontend.
 - AniList es la candidata preferida para la fuente externa, pero aún no está seleccionada. La API oficial de MyAnimeList (MAL) queda como alternativa.
 - Una prueba representativa sin persistencia confirmó que AniList puede proporcionar los campos mínimos aprobados para una obra. La respuesta observada fue HTTP 200 y se obtuvo una cabecera de 30 solicitudes por minuto con 29 restantes. Esta prueba no confirma cobertura de todos los títulos ni permisos de uso.
 - Supabase Auth será la dirección inicial para cuentas de usuario. El vínculo físico con el perfil interno sigue pendiente.
@@ -26,7 +30,7 @@ Este documento registra las decisiones aprobadas y distingue de ellas las propue
 Persona usuaria
       |
       v
-Frontend de AniHub (tecnología pendiente)
+Frontend Next.js
       |
       v
 API de AniHub (NestJS, monolito modular)
@@ -48,7 +52,7 @@ Las puntuaciones que publique un proveedor no se considerarán automáticamente 
 
 ## Decisiones pendientes
 
-- Definir la organización interna del frontend Next.js y sus límites de renderizado.
+- `apps/web` se organizará por funcionalidades, con módulos separados para catálogo, ficha de obra, votos, seguimiento y autenticación. Las rutas concretas y los límites de componentes siguen pendientes.
 - Definir la recuperación y verificación de cuentas por email, así como la vinculación y baja de proveedores OAuth.
 - Definir las reglas de privacidad y eliminación de la fecha de nacimiento y los demás datos del perfil.
 - Definir cómo se sincronizará y validará el progreso con el total de episodios conocido.
